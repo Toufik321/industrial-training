@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Student Details')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h3 class="mb-0">Student Details</h3>
+                </div>
+                <div class="card-body">
+                    <table class="table table-borderless">
+                        <tbody>
+                        <tr>
+                            <th scope="row">ID:</th>
+                            <td th:text="${student.id}"></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">First Name:</th>
+                            <td th:text="${student.firstName}"></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Last Name:</th>
+                            <td th:text="${student.lastName}"></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Email:</th>
+                            <td th:text="${student.email}"></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="card-footer d-flex justify-content-between">
+                    <a th:href="@{/students/{id}/edit(id=${student.id})}" class="btn btn-warning">Edit Student</a>
+                    <a th:href="@{/students}" class="btn btn-secondary">Back to List</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>
+

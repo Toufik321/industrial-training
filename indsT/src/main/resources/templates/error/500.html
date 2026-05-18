@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('System Error')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container mt-5 text-center">
+    <h1 class="display-3 text-danger">500</h1>
+    <h2>Internal Server Error</h2>
+    <p class="lead" th:text="${message}">Something went wrong on our end.</p>
+    <a th:href="@{/students}" class="btn btn-primary mt-3">Back to Students</a>
+</div>
+
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>
+
